@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSanat Klinikasi — Xususiy Kasalxona</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: Arial, sans-serif; background: #fff; color: #1a1a1a; }
+
+        /* TOPBAR */
+        .topbar { background: #0C447C; color: #E6F1FB; padding: 8px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+        .topbar a { color: #B5D4F4; text-decoration: none; margin-left: 16px; }
+
+        /* HEADER */
+        .header { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { width: 40px; height: 40px; background: #E6F1FB; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #0C447C; font-size: 20px; }
+        .logo-text h1 { font-size: 18px; font-weight: 600; color: #1a1a1a; }
+        .logo-text p { font-size: 11px; color: #6b7280; }
+        .nav { display: flex; gap: 4px; }
+        .nav a { font-size: 13px; color: #6b7280; text-decoration: none; padding: 8px 14px; border-radius: 8px; transition: background 0.15s; cursor: pointer; }
+        .nav a:hover, .nav a.active { background: #f3f4f6; color: #1a1a1a; }
+        .header-right { display: flex; gap: 10px; }
+        .header-btn { background: #185FA5; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .header-btn:hover { background: #0C447C; }
+        .admin-btn { background: #dc2626; color: white; }
+        .admin-btn:hover { background: #b91c1c; }
+
+        /* HERO */
+        .hero { background: #E6F1FB; padding: 48px 24px; display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+        .hero-left { flex: 1; min-width: 280px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: #B5D4F4; color: #0C447C; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px; margin-bottom: 16px; }
+        .hero-left h2 { font-size: 28px; font-weight: 700; color: #042C53; line-height: 1.3; margin-bottom: 12px; }
+        .hero-left p { font-size: 14px; color: #185FA5; line-height: 1.6; margin-bottom: 24px; }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-primary { background: #185FA5; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .btn-primary:hover { background: #0C447C; }
+        .btn-outline { background: transparent; color: #0C447C; border: 1px solid #185FA5; padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .btn-outline:hover { background: #E6F1FB; }
+        .hero-right { flex: 0 0 240px; }
+        .quick-appt { background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 20px; }
+        .quick-appt h3 { font-size: 14px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .quick-appt select, .quick-appt input { width: 100%; margin-bottom: 10px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
+        .quick-appt select:focus, .quick-appt input:focus { border-color: #185FA5; }
+        .quick-appt button { width: 100%; background: #185FA5; color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .quick-appt button:hover { background: #0C447C; }
+
+        /* STATS */
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
+        .stat-item { padding: 20px 24px; text-align: center; border-right: 1px solid #e5e7eb; }
+        .stat-item:last-child { border-right: none; }
+        .stat-num { font-size: 24px; font-weight: 700; color: #185FA5; }
+        .stat-lbl { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+        /* SECTIONS */
+        .section { padding: 40px 24px; }
+        .section-alt { background: #f9fafb; }
+        .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
+        .section-header h2 { font-size: 20px; font-weight: 700; }
+        .section-header a { font-size: 13px; color: #185FA5; text-decoration: none; cursor: pointer; }
+
+        /* SERVICES */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+        .service-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px 16px; text-align: center; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
+        .service-card:hover { border-color: #185FA5; box-shadow: 0 2px 8px rgba(24,95,165,0.1); }
+        .svc-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 0 auto 12px; }
+        .svc-blue { background: #E6F1FB; color: #185FA5; }
+        .svc-teal { background: #E1F5EE; color: #0F6E56; }
+        .svc-purple { background: #EEEDFE; color: #534AB7; }
+        .svc-amber { background: #FAEEDA; color: #854F0B; }
+        .service-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .service-card p { font-size: 11px; color: #6b7280; }
+
+        /* ===================== DOCTOR SEARCH & FILTER ===================== */
+        .doctor-search-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .doctor-search-input { flex: 1; min-width: 180px; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
+        .doctor-search-input:focus { border-color: #185FA5; }
+        .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .filter-chip { background: #f3f4f6; border: 1px solid #e5e7eb; color: #4b5563; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+        .filter-chip:hover, .filter-chip.active { background: #185FA5; color: #fff; border-color: #185FA5; }
+        .doctors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+        .doctor-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; transition: box-shadow 0.15s; }
+        .doctor-card:hover { box-shadow: 0 4px 16px rgba(24,95,165,0.12); }
+        .doc-photo { height: 110px; background: #E6F1FB; display: flex; align-items: center; justify-content: center; color: #378ADD; font-size: 48px; position: relative; }
+        .doc-status-badge { position: absolute; top: 8px; right: 8px; background: #10b981; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+        .doc-status-badge.busy { background: #f59e0b; }
+        .doc-info { padding: 14px; }
+        .doc-info h3 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+        .doc-info p { font-size: 11px; color: #185FA5; margin-bottom: 8px; }
+        .doc-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .doc-exp { font-size: 11px; color: #6b7280; }
+        .doc-rating { font-size: 11px; color: #854F0B; font-weight: 600; display: flex; align-items: center; gap: 3px; }
+        .doc-book-btn { width: 100%; background: #E6F1FB; color: #0C447C; border: none; padding: 7px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+        .doc-book-btn:hover { background: #185FA5; color: white; }
+        .no-results { text-align: center; padding: 40px; color: #6b7280; font-size: 14px; }
+
+        /* ===================== PHARMACY ===================== */
+        .pharmacy-search-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+        .pharmacy-input { flex: 1; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
+        .pharmacy-input:focus { border-color: #185FA5; }
+        .medicines-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .medicine-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+        .med-tag { font-size: 10px; font-weight: 600; color: #0F6E56; background: #E1F5EE; padding: 2px 8px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
+        .med-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+        .med-desc { font-size: 11px; color: #6b7280; margin-bottom: 10px; line-height: 1.4; }
+        .med-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .med-price { font-size: 13px; font-weight: 700; color: #0C447C; }
+        .med-buy-btn { background: #185FA5; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
+        .med-buy-btn:hover { background: #0C447C; }
+
+        /* NEWS */
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .news-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; cursor: pointer; transition: box-shadow 0.15s; }
+        .news-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .news-img { height: 80px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+        .news-img.bg1 { background: #E1F5EE; color: #0F6E56; }
+        .news-img.bg2 { background: #EEEDFE; color: #534AB7; }
+        .news-img.bg3 { background: #FAEEDA; color: #854F0B; }
+        .news-body { padding: 12px; }
+        .news-tag { font-size: 10px; font-weight: 600; color: #185FA5; background: #E6F1FB; padding: 2px 8px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
+        .news-body h3 { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+        .news-body p { font-size: 11px; color: #6b7280; }
+
+        /* CONTACT BAR */
+        .contact-bar { background: #E6F1FB; padding: 24px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+        .contact-item { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px 16px; }
+        .contact-item-icon { color: #185FA5; font-size: 20px; }
+        .contact-item-text p { font-size: 11px; color: #6b7280; }
+        .contact-item-text strong { font-size: 13px; font-weight: 600; }
+
+        /* FOOTER */
+        .footer { background: #042C53; color: #B5D4F4; padding: 40px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; }
+        .footer h4 { font-size: 13px; font-weight: 700; color: #E6F1FB; margin-bottom: 12px; }
+        .footer p, .footer a { font-size: 12px; color: #85B7EB; text-decoration: none; display: block; line-height: 2.2; cursor: pointer; }
+        .footer a:hover { color: #E6F1FB; }
+        .footer-bottom { background: #021D3A; text-align: center; padding: 14px; font-size: 12px; color: #378ADD; }
+
+        /* ===================== MODALS GENERAL ===================== */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-box { background: white; padding: 24px; border-radius: 16px; width: 95%; max-width: 700px; max-height: 92vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; }
+        .modal-close { font-size: 24px; cursor: pointer; color: #6b7280; background: none; border: none; }
+        .modal-close:hover { color: #1a1a1a; }
+
+        /* ===================== BOOKING CALENDAR ===================== */
+        #bookingModal .modal-box { max-width: 600px; }
+        .booking-steps { display: flex; gap: 0; margin-bottom: 24px; }
+        .booking-step { flex: 1; text-align: center; font-size: 11px; font-weight: 600; color: #9ca3af; padding-bottom: 10px; border-bottom: 2px solid #e5e7eb; position: relative; transition: color 0.2s; }
+        .booking-step.active { color: #185FA5; border-bottom-color: #185FA5; }
+        .booking-step.done { color: #10b981; border-bottom-color: #10b981; }
+        .booking-step span { display: block; font-size: 18px; margin-bottom: 4px; }
+        .booking-pane { display: none; }
+        .booking-pane.active { display: block; }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .calendar-header h3 { font-size: 15px; font-weight: 700; }
+        .cal-nav-btn { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .cal-day-name { font-size: 11px; font-weight: 700; color: #6b7280; padding: 6px 0; }
+        .cal-day { padding: 8px 4px; border-radius: 8px; font-size: 13px; cursor: pointer; color: #1a1a1a; transition: background 0.15s; }
+        .cal-day:hover:not(.disabled):not(.empty) { background: #E6F1FB; color: #185FA5; }
+        .cal-day.selected { background: #185FA5; color: white; font-weight: 700; }
+        .cal-day.today { font-weight: 700; color: #185FA5; }
+        .cal-day.disabled { color: #d1d5db; cursor: default; }
+        .cal-day.empty { cursor: default; }
+        .time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+        .time-slot { padding: 9px 6px; border: 1px solid #e5e7eb; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; color: #374151; }
+        .time-slot:hover:not(.taken) { border-color: #185FA5; color: #185FA5; background: #E6F1FB; }
+        .time-slot.selected { background: #185FA5; color: white; border-color: #185FA5; }
+        .time-slot.taken { background: #f3f4f6; color: #d1d5db; cursor: not-allowed; text-decoration: line-through; }
+        .booking-confirm-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+        .booking-confirm-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px solid #e5e7eb; }
+        .booking-confirm-row:last-child { border-bottom: none; font-weight: 700; color: #185FA5; }
+        .booking-nav { display: flex; gap: 10px; margin-top: 20px; }
+        .booking-nav button { flex: 1; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .success-animation { text-align: center; padding: 30px; }
+        .success-animation .big-icon { font-size: 64px; color: #10b981; margin-bottom: 16px; }
+        .success-animation h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .success-animation p { color: #6b7280; font-size: 14px; }
+        .booking-id { display: inline-block; background: #E6F1FB; color: #0C447C; font-weight: 700; font-size: 16px; padding: 8px 20px; border-radius: 8px; margin: 12px 0; letter-spacing: 2px; }
+
+        /* ===================== ADMIN MODAL ===================== */
+        .admin-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 20px; }
+        .admin-content { background: white; padding: 24px; border-radius: 16px; width: 95%; max-width: 900px; margin: auto; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; }
+        .admin-tabs { display: flex; gap: 4px; margin-bottom: 20px; background: #f3f4f6; padding: 4px; border-radius: 10px; flex-wrap: wrap; }
+        .admin-tab-btn { background: none; border: none; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; color: #6b7280; border-radius: 7px; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+        .admin-tab-btn.active { background: white; color: #185FA5; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        .admin-pane { display: none; }
+        .admin-pane.active { display: block; }
+
+        /* DASHBOARD CARDS */
+        .dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+        .dash-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+        .dash-card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 10px; }
+        .dash-card-icon.blue { background: #E6F1FB; color: #185FA5; }
+        .dash-card-icon.green { background: #D1FAE5; color: #059669; }
+        .dash-card-icon.amber { background: #FEF3C7; color: #D97706; }
+        .dash-card-icon.red { background: #FEE2E2; color: #DC2626; }
+        .dash-card h4 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+        .dash-card p { font-size: 11px; color: #6b7280; }
+        .dash-card .trend { font-size: 11px; font-weight: 600; margin-top: 4px; }
+        .dash-card .trend.up { color: #10b981; }
+        .dash-card .trend.down { color: #ef4444; }
+        .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+        .chart-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+        .chart-box h4 { font-size: 13px; font-weight: 700; margin-bottom: 12px; color: #374151; }
+        .chart-box canvas { max-height: 180px; }
+        .appointments-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .appointments-table th { background: #f3f4f6; padding: 9px 12px; text-align: left; font-weight: 700; color: #374151; }
+        .appointments-table td { padding: 9px 12px; border-bottom: 1px solid #f3f4f6; }
+        .status-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+        .status-badge.confirmed { background: #D1FAE5; color: #059669; }
+        .status-badge.pending { background: #FEF3C7; color: #D97706; }
+        .status-badge.cancelled { background: #FEE2E2; color: #DC2626; }
+
+        /* FORMS */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group.full-width { grid-column: span 2; }
+        .form-group label { display: block; font-size: 12px; margin-bottom: 4px; font-weight: 600; color: #4b5563; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; outline: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #185FA5; }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+        .admin-table th, .admin-table td { padding: 10px; border: 1px solid #e5e7eb; text-align: left; }
+        .admin-table th { background: #f3f4f6; font-weight: 700; }
+        .delete-btn { background: #dc2626; color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11px; }
+
+        /* EMERGENCY MODAL */
+        .emergency-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+        .emergency-content { background: white; padding: 24px; border-radius: 12px; width: 95%; max-width: 700px; max-height: 90vh; overflow-y: auto; }
+        .emergency-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; }
+        .em-tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+        .em-tab-btn { background: #f3f4f6; border: none; padding: 8px 12px; font-size: 12px; font-weight: 600; border-radius: 6px; cursor: pointer; white-space: nowrap; color: #4b5563; }
+        .em-tab-btn.active { background: #dc2626; color: white; }
+
+        /* INFO MODAL */
+        .info-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+        .info-content { background: white; padding: 24px; border-radius: 12px; width: 95%; max-width: 700px; max-height: 90vh; overflow-y: auto; }
+        .info-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; }
+
+        /* TOAST */
+        .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: #1a1a1a; color: white; padding: 12px 24px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 9999; opacity: 0; transition: opacity 0.3s; pointer-events: none; display: flex; align-items: center; gap: 8px; }
+        .toast.show { opacity: 1; }
+        .toast.success { background: #059669; }
+        .toast.error { background: #dc2626; }
+
+        /* FLOATING */
+        .floating-emergency-btn { position: fixed; bottom: 24px; right: 24px; background: #dc2626; color: white; border: none; padding: 14px 20px; border-radius: 50px; font-weight: 700; font-size: 13px; box-shadow: 0 4px 12px rgba(220,38,38,0.3); cursor: pointer; display: flex; align-items: center; gap: 8px; z-index: 99; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); box-shadow: 0 4px 12px rgba(220,38,38,0.3); } 50% { transform: scale(1.05); box-shadow: 0 4px 20px rgba(220,38,38,0.5); } }
+
+        /* APPOINTMENT HISTORY (public) */
+        .appt-check-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+        .appt-check-bar input { flex: 1; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
+        .appt-result-card { background: #E6F1FB; border: 1px solid #B5D4F4; border-radius: 10px; padding: 16px; margin-top: 12px; }
+        .appt-result-card h4 { font-size: 14px; font-weight: 700; color: #0C447C; margin-bottom: 8px; }
+        .appt-result-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid #B5D4F4; }
+        .appt-result-row:last-child { border-bottom: none; }
+
+        @media (max-width: 768px) {
+            .topbar { flex-direction: column; gap: 4px; text-align: center; }
+            .header { flex-wrap: wrap; gap: 12px; }
+            .nav { display: none; }
+            .hero { flex-direction: column; }
+            .hero-right { width: 100%; flex: none; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .charts-row { grid-template-columns: 1fr; }
+            .time-slots { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toast"></div>
+    <button class="floating-emergency-btn" onclick="openEmergencyModal()"><i class="ti ti-ambulance"></i> Tez Yordam (24/7)</button>
+
+    <div class="topbar" id="bosh-sahifa">
+        <span><i class="ti ti-clock" style="font-size:12px;margin-right:4px;"></i> 08:00 – 20:00 | Tez yordam: 24/7</span>
+        <div>
+            <a href="tel:+998711234567"><i class="ti ti-phone" style="font-size:12px;"></i> +998 71 123 45 67</a>
+            <a href="mailto:info@medsanat.uz"><i class="ti ti-mail" style="font-size:12px;"></i> info@medsanat.uz</a>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+            <div class="logo-text">
+                <h1>MedSanat Klinikasi</h1>
+                <p>Xususiy kasalxona — Toshkent</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="active" href="#bosh-sahifa">Bosh sahifa</a>
+            <a href="#xizmatlar">Xizmatlar</a>
+            <a href="#dorixona">Dorixona</a>
+            <a href="#shifokorlar">Shifokorlar</a>
+            <a href="#yangiliklar">Yangiliklar</a>
+            <a href="#boglanish">Bog'lanish</a>
+        </nav>
+        <div class="header-right">
+            <button class="header-btn" onclick="openBookingModal()"><i class="ti ti-calendar-plus"></i> Qabulga yozilish</button>
+            <button class="header-btn admin-btn" onclick="openAdminPanel()"><i class="ti ti-settings"></i> Admin Panel</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-badge"><i class="ti ti-certificate"></i> ISO 9001:2015 sertifikatlangan</div>
+            <h2>Sog'ligingiz bizning ustuvor vazifamiz</h2>
+            <p>Zamonaviy uskunalar va tajribali mutaxassislar bilan har qanday muammoga professional yondashuv. Sizga eng yaxshi tibbiy xizmat ko'rsatamiz.</p>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="openBookingModal()"><i class="ti ti-calendar"></i> Qabulga yozilish</button>
+                <button class="btn-outline" onclick="openEmergencyModal()"><i class="ti ti-ambulance"></i> Tezkor Yo'riqnoma</button>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="quick-appt">
+                <h3><i class="ti ti-stethoscope" style="color:#185FA5;"></i> Tezkor qabul</h3>
+                <select id="quick-spec-select">
+                    <option>Mutaxassislikni tanlang</option>
+                    <option>Terapevt</option>
+                    <option>Kardiolog</option>
+                    <option>Nevrologiya</option>
+                    <option>Pediatriya</option>
+                    <option>Oftalmologiya</option>
+                    <option>Ortopediya</option>
+                </select>
+                <input type="date" id="quick-date">
+                <input type="tel" id="quick-phone" placeholder="+998 __ ___ __ __">
+                <button onclick="quickBook()">Qabulga yozilish</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">15+</div><div class="stat-lbl">Yil tajriba</div></div>
+        <div class="stat-item"><div class="stat-num" id="total-doctors-stat">0</div><div class="stat-lbl">Mutaxassis shifokor</div></div>
+        <div class="stat-item"><div class="stat-num">120k+</div><div class="stat-lbl">Xizmat ko'rsatilgan bemor</div></div>
+        <div class="stat-item"><div class="stat-num">98%</div><div class="stat-lbl">Mijozlar mamnuniyati</div></div>
+    </div>
+
+    <section class="section" id="xizmatlar">
+        <div class="section-header">
+            <h2>Tibbiy xizmatlar</h2>
+            <a href="#">Barcha xizmatlar <i class="ti ti-arrow-right"></i></a>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" onclick="showServiceInfo('kardiologiya')">
+                <div class="svc-icon svc-blue"><i class="ti ti-heart"></i></div>
+                <h3>Kardiologiya</h3><p>Yurak va qon tomir kasalliklari</p>
+            </div>
+            <div class="service-card" onclick="showServiceInfo('nevrologiya')">
+                <div class="svc-icon svc-teal"><i class="ti ti-brain"></i></div>
+                <h3>Nevrologiya</h3><p>Asab tizimi kasalliklari</p>
+            </div>
+            <div class="service-card" onclick="showServiceInfo('pediatriya')">
+                <div class="svc-icon svc-purple"><i class="ti ti-baby-carriage"></i></div>
+                <h3>Pediatriya</h3><p>Bolalar salomatligi</p>
+            </div>
+            <div class="service-card" onclick="showServiceInfo('ortopediya')">
+                <div class="svc-icon svc-amber"><i class="ti ti-bone"></i></div>
+                <h3>Ortopediya</h3><p>Tayanch-harakat tizimi</p>
+            </div>
+            <div class="service-card" onclick="showServiceInfo('laboratoriya')">
+                <div class="svc-icon svc-blue"><i class="ti ti-microscope"></i></div>
+                <h3>Laboratoriya</h3><p>Tahlillar va diagnostika</p>
+            </div>
+            <div class="service-card" onclick="showServiceInfo('oftalmologiya')">
+                <div class="svc-icon svc-teal"><i class="ti ti-eye"></i></div>
+                <h3>Oftalmologiya</h3><p>Ko'z kasalliklari</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="dorixona">
+        <div class="section-header">
+            <h2>Klinika Dorixonasi</h2>
+            <span style="font-size:13px;color:#6b7280;">Sifatli va hamyonbop dori vositalari</span>
+        </div>
+        <div class="pharmacy-search-bar">
+            <input type="text" id="pharmacy-search-input" class="pharmacy-input" placeholder="Kerakli dorini qidiring..." oninput="searchMedicines()">
+        </div>
+        <div class="medicines-grid" id="pharmacy-container"></div>
+    </section>
+
+    <!-- ==================== DOCTORS SECTION (with search/filter) ==================== -->
+    <section class="section" id="shifokorlar">
+        <div class="section-header">
+            <h2>Bizning shifokorlar</h2>
+        </div>
+        <div class="doctor-search-bar">
+            <input type="text" id="doc-search-input" class="doctor-search-input" placeholder="Shifokor ismi yoki mutaxassisligi..." oninput="filterDoctors()">
+        </div>
+        <div class="filter-chips" id="filter-chips">
+            <span class="filter-chip active" onclick="setSpecFilter(this, 'Barchasi')">Barchasi</span>
+            <span class="filter-chip" onclick="setSpecFilter(this, 'Kardiolog')">Kardiolog</span>
+            <span class="filter-chip" onclick="setSpecFilter(this, 'Nevrolog')">Nevrolog</span>
+            <span class="filter-chip" onclick="setSpecFilter(this, 'Pediatr')">Pediatr</span>
+            <span class="filter-chip" onclick="setSpecFilter(this, 'Oftalmolog')">Oftalmolog</span>
+            <span class="filter-chip" onclick="setSpecFilter(this, 'Ortoped')">Ortoped</span>
+            <span class="filter-chip" onclick="setSpecFilter(this, 'Terapevt')">Terapevt</span>
+        </div>
+        <div class="doctors-grid" id="doctors-container"></div>
+    </section>
+
+    <section class="section section-alt" id="yangiliklar">
+        <div class="section-header"><h2>So'nggi Yangiliklar</h2></div>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img bg1"><i class="ti ti-virus"></i></div>
+                <div class="news-body">
+                    <span class="news-tag">Salomatlik</span>
+                    <h3>Mavsumiy grippdan himoyalanish</h3>
+                    <p>Imunitetni oshirishning 5 ta oltin qoidasi.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img bg2"><i class="ti ti-flask"></i></div>
+                <div class="news-body">
+                    <span class="news-tag">Texnologiya</span>
+                    <h3>Yangi Diagnostika Uskunasi</h3>
+                    <p>Klinikamizga Germaniyadan yangi MRT keltirildi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="contact-bar" id="boglanish">
+        <div class="contact-item">
+            <i class="ti ti-map-pin contact-item-icon"></i>
+            <div class="contact-item-text"><p>Manzil</p><strong>Toshkent shahri, Yunusobod tumani</strong></div>
+        </div>
+        <div class="contact-item">
+            <i class="ti ti-phone contact-item-icon"></i>
+            <div class="contact-item-text"><p>Qo'ng'iroq markazi</p><strong>+998 71 123 45 67</strong></div>
+        </div>
+        <div class="contact-item" style="cursor:pointer;" onclick="openEmergencyModal()">
+            <i class="ti ti-ambulance contact-item-icon" style="color:#dc2626;"></i>
+            <div class="contact-item-text"><p style="color:#dc2626;font-weight:600;">Tez yordam (Ko'rsatma)</p><strong>103</strong></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            <h4>MedSanat Klinikasi</h4>
+            <p>Zamonaviy tibbiyot va professional yondashuv bilan sog'ligingizni asraymiz.</p>
+        </div>
+        <div>
+            <h4>Xizmatlar</h4>
+            <a>Kardiologiya</a><a>Nevrologiya</a><a>Pediatriya</a><a>Laboratoriya</a><a>Oftalmologiya</a><a>Dorixona</a>
+        </div>
+        <div>
+            <h4>Klinika</h4>
+            <a>Biz haqimizda</a><a>Shifokorlar</a><a>Litsenziyalar</a><a>Yangiliklar</a>
+        </div>
+        <div>
+            <h4>Ish vaqti</h4>
+            <p>Dushanba – Shanba: 08:00 – 20:00</p>
+            <p style="color:#5DCAA5;font-weight:600;cursor:pointer;" onclick="openEmergencyModal()">Tez yordam yo'riqnomasi</p>
+        </div>
+    </footer>
+    <div class="footer-bottom">© 2026 MedSanat Klinikasi. Barcha huquqlar himoyalangan.</div>
+
+    <!-- ==================== BOOKING MODAL ==================== -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-box" style="max-width:580px;">
+            <div class="modal-header">
+                <h2><i class="ti ti-calendar-plus" style="color:#185FA5;"></i> Qabulga Yozilish</h2>
+                <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+            </div>
+
+            <div class="booking-steps">
+                <div class="booking-step active" id="bstep-1"><span>1</span>Shifokor</div>
+                <div class="booking-step" id="bstep-2"><span>2</span>Sana & Vaqt</div>
+                <div class="booking-step" id="bstep-3"><span>3</span>Ma'lumotlar</div>
+                <div class="booking-step" id="bstep-4"><span>4</span>Tasdiqlash</div>
+            </div>
+
+            <!-- Step 1: Choose doctor -->
+            <div class="booking-pane active" id="bpane-1">
+                <p style="font-size:13px;color:#6b7280;margin-bottom:12px;">Mutaxassislik yoki shifokorni tanlang:</p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;" id="booking-doctors-list"></div>
+                <div class="booking-nav">
+                    <button class="btn-outline" onclick="closeBookingModal()">Bekor qilish</button>
+                    <button class="btn-primary" style="justify-content:center;" onclick="bookingNextStep(2)" id="b-next-1" disabled>Keyingi <i class="ti ti-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 2: Calendar & Time -->
+            <div class="booking-pane" id="bpane-2">
+                <div class="calendar-header">
+                    <button class="cal-nav-btn" onclick="changeMonth(-1)"><i class="ti ti-chevron-left"></i></button>
+                    <h3 id="cal-month-label"></h3>
+                    <button class="cal-nav-btn" onclick="changeMonth(1)"><i class="ti ti-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid" id="cal-grid"></div>
+                <p style="font-size:12px;font-weight:700;color:#374151;margin:16px 0 8px;">Vaqtni tanlang:</p>
+                <div class="time-slots" id="time-slots-grid"></div>
+                <div class="booking-nav">
+                    <button class="btn-outline" onclick="bookingPrevStep(1)"><i class="ti ti-arrow-left"></i> Ortga</button>
+                    <button class="btn-primary" style="justify-content:center;" onclick="bookingNextStep(3)" id="b-next-2" disabled>Keyingi <i class="ti ti-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Patient info -->
+            <div class="booking-pane" id="bpane-3">
+                <div class="form-grid">
+                    <div class="form-group"><label>Ism</label><input type="text" id="b-firstname" placeholder="Kamoliddin" oninput="validateBookingForm()"></div>
+                    <div class="form-group"><label>Familiya</label><input type="text" id="b-lastname" placeholder="Toshmatov" oninput="validateBookingForm()"></div>
+                    <div class="form-group"><label>Telefon</label><input type="tel" id="b-phone" placeholder="+998 90 123 45 67" oninput="validateBookingForm()"></div>
+                    <div class="form-group"><label>Tug'ilgan sana</label><input type="date" id="b-dob" oninput="validateBookingForm()"></div>
+                    <div class="form-group full-width"><label>Shikoyat / Izoh</label><textarea id="b-note" rows="3" placeholder="Qanday muammoingiz bor?"></textarea></div>
+                </div>
+                <div class="booking-nav">
+                    <button class="btn-outline" onclick="bookingPrevStep(2)"><i class="ti ti-arrow-left"></i> Ortga</button>
+                    <button class="btn-primary" style="justify-content:center;" onclick="bookingNextStep(4)" id="b-next-3" disabled>Keyingi <i class="ti ti-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 4: Confirm -->
+            <div class="booking-pane" id="bpane-4">
+                <div class="booking-confirm-card" id="booking-confirm-details"></div>
+                <div class="booking-nav">
+                    <button class="btn-outline" onclick="bookingPrevStep(3)"><i class="ti ti-arrow-left"></i> Ortga</button>
+                    <button class="btn-primary" style="background:#059669;justify-content:center;flex:1;" onclick="confirmBooking()"><i class="ti ti-check"></i> Tasdiqlash</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Success -->
+            <div class="booking-pane" id="bpane-5">
+                <div class="success-animation">
+                    <div class="big-icon"><i class="ti ti-circle-check-filled"></i></div>
+                    <h3>Qabul muvaffaqiyatli band qilindi!</h3>
+                    <p>Siz quyidagi raqam orqali qabulingizni tekshirishingiz mumkin.</p>
+                    <div class="booking-id" id="booking-result-id">MED-000000</div>
+                    <p style="margin-top:8px;">Operatorlarimiz tez orada siz bilan bog'lanishadi.</p>
+                </div>
+                <button class="btn-primary" style="width:100%;justify-content:center;margin-top:16px;" onclick="closeBookingModal()">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EMERGENCY MODAL ==================== -->
+    <div class="emergency-modal" id="emergencyModal">
+        <div class="emergency-content" style="border-top: 6px solid #dc2626;">
+            <div class="emergency-header">
+                <h2><i class="ti ti-heart-broken" style="color:#dc2626;"></i> Birinchi Yordam Qo'llanmasi</h2>
+                <span style="font-size:24px;cursor:pointer;color:#6b7280;" onclick="closeEmergencyModal()">&times;</span>
+            </div>
+            <div class="em-tabs">
+                <button class="em-tab-btn active" onclick="switchEmergencyTab(this, 'yurak')">Yurak xuruji</button>
+                <button class="em-tab-btn" onclick="switchEmergencyTab(this, 'ushdan')">Hushdan ketish</button>
+                <button class="em-tab-btn" onclick="switchEmergencyTab(this, 'jarohat')">Jarohat</button>
+                <button class="em-tab-btn" onclick="switchEmergencyTab(this, 'zaharlanish')">Zaharlanish</button>
+            </div>
+            <div class="emergency-body" id="emergencyModalBody"></div>
+            <div style="margin-top:20px;display:flex;gap:10px;">
+                <a href="tel:103" class="btn-primary" style="background:#dc2626;flex:1;justify-content:center;text-decoration:none;"><i class="ti ti-ambulance"></i> 103 — Tez Yordam</a>
+                <button class="btn-outline" style="flex:1;justify-content:center;" onclick="closeEmergencyModal()">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SERVICE INFO MODAL ==================== -->
+    <div class="info-modal" id="serviceInfoModal">
+        <div class="info-content">
+            <div class="info-header">
+                <h2 id="infoModalTitle">Yo'nalish Ma'lumotlari</h2>
+                <span style="font-size:24px;cursor:pointer;color:#6b7280;" onclick="closeInfoPanel()">&times;</span>
+            </div>
+            <div class="info-body" id="infoModalBody"></div>
+            <button class="btn-primary" style="width:100%;margin-top:20px;justify-content:center;" onclick="closeInfoPanel();openBookingModal();">
+                <i class="ti ti-calendar-plus"></i> Ushbu Yo'nalish Bo'yicha Qabulga Yozilish
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN MODAL ==================== -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2><i class="ti ti-settings" style="color:#dc2626;"></i> Klinika Boshqaruv Paneli</h2>
+                <button style="background:#f3f4f6;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;" onclick="closeAdminPanel()"><i class="ti ti-x"></i> Yopish</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" onclick="switchAdminPane(this,'pane-dashboard')"><i class="ti ti-dashboard"></i> Dashboard</button>
+                <button class="admin-tab-btn" onclick="switchAdminPane(this,'pane-appointments')"><i class="ti ti-calendar-event"></i> Qabullar</button>
+                <button class="admin-tab-btn" onclick="switchAdminPane(this,'pane-doctors')"><i class="ti ti-stethoscope"></i> Shifokorlar</button>
+                <button class="admin-tab-btn" onclick="switchAdminPane(this,'pane-pharmacy')"><i class="ti ti-pill"></i> Dorixona</button>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div id="pane-dashboard" class="admin-pane active">
+                <div class="dashboard-cards" id="dash-cards"></div>
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h4><i class="ti ti-chart-bar"></i> Haftalik qabullar</h4>
+                        <canvas id="chart-weekly"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h4><i class="ti ti-chart-pie"></i> Mutaxassisliklar bo'yicha</h4>
+                        <canvas id="chart-specialty"></canvas>
+                    </div>
+                </div>
+                <h4 style="font-size:14px;font-weight:700;margin-bottom:12px;">Bugungi qabullar</h4>
+                <div id="dash-today-appts"></div>
+            </div>
+
+            <!-- APPOINTMENTS -->
+            <div id="pane-appointments" class="admin-pane">
+                <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+                    <input type="text" id="appt-search" placeholder="Bemor yoki shifokor bo'yicha qidiring..." style="flex:1;padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;outline:none;min-width:180px;" oninput="renderAppointmentsTable()">
+                    <select id="appt-status-filter" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;outline:none;" onchange="renderAppointmentsTable()">
+                        <option value="">Barcha statuslar</option>
+                        <option value="confirmed">Tasdiqlangan</option>
+                        <option value="pending">Kutilmoqda</option>
+                        <option value="cancelled">Bekor qilingan</option>
+                    </select>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="appointments-table">
+                        <thead><tr><th>ID</th><th>Bemor</th><th>Shifokor</th><th>Sana</th><th>Vaqt</th><th>Status</th><th>Amal</th></tr></thead>
+                        <tbody id="appt-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DOCTORS ADMIN -->
+            <div id="pane-doctors" class="admin-pane">
+                <form id="add-doctor-form" onsubmit="addDoctor(event)">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Shifokor ismi (F.I.O)</label><input type="text" id="docName" required placeholder="Dr. Kamola Yusupova"></div>
+                        <div class="form-group"><label>Mutaxassisligi</label>
+                            <select id="docSpecialty" required>
+                                <option value="">Tanlang</option>
+                                <option>Kardiolog</option><option>Nevrolog</option><option>Pediatr</option>
+                                <option>Oftalmolog</option><option>Ortoped</option><option>Terapevt</option>
+                                <option>Laborant</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Ish tajribasi (Yil)</label><input type="number" id="docExp" required placeholder="12"></div>
+                        <div class="form-group"><label>Reyting (0 – 5.0)</label><input type="number" step="0.1" min="0" max="5" id="docRating" required placeholder="4.9"></div>
+                        <div class="form-group"><label>Qabul narxi (so'm)</label><input type="number" id="docPrice" required placeholder="80000"></div>
+                        <div class="form-group"><label>Status</label>
+                            <select id="docStatus">
+                                <option value="available">Mavjud</option>
+                                <option value="busy">Band</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:8px;"><i class="ti ti-user-plus"></i> Yangi Shifokor Qo'shish</button>
+                </form>
+                <table class="admin-table">
+                    <thead><tr><th>Ismi</th><th>Sohasi</th><th>Tajriba</th><th>Reyting</th><th>Narxi</th><th>Amal</th></tr></thead>
+                    <tbody id="admin-doctors-list"></tbody>
+                </table>
+            </div>
+
+            <!-- PHARMACY ADMIN -->
+            <div id="pane-pharmacy" class="admin-pane">
+                <form id="add-medicine-form" onsubmit="addMedicine(event)">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Dori nomi</label><input type="text" id="medName" required placeholder="Kardiamagnil"></div>
+                        <div class="form-group"><label>Turi (Kategoriya)</label><input type="text" id="medType" required placeholder="Yurak dori"></div>
+                        <div class="form-group"><label>Narxi (so'm)</label><input type="number" id="medPrice" required placeholder="25000"></div>
+                        <div class="form-group full-width"><label>Qisqa izoh</label><input type="text" id="medDesc" required placeholder="Yurak qon-tomir tizimini himoya qilish uchun."></div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:8px;background:#059669;"><i class="ti ti-plus"></i> Yangi Dori Qo'shish</button>
+                </form>
+                <table class="admin-table">
+                    <thead><tr><th>Nomi</th><th>Turi</th><th>Narxi</th><th>Amal</th></tr></thead>
+                    <tbody id="admin-medicines-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ========== DATA ==========
+    const emergencyData = {
+        yurak: `<p style="margin-bottom:10px;"><strong>Holat:</strong> To'satdan ko'krak qafasida qisuvchi og'riq, chap qo'lga tarqalishi mumkin.</p>
+            <h4 style="margin-bottom:8px;color:#dc2626;">Tezkor Harakatlar:</h4>
+            <ol style="padding-left:20px;line-height:2;">
+                <li>Bemorga yarim o'tirgan holatni bering, hech harakat qilmang.</li>
+                <li>Tugmachalarini bo'shatib, toza havo kiriting.</li>
+                <li>Nitrogliserin bor bo'lsa, til ostiga bering.</li>
+                <li><strong>Zudlik bilan 103 ga qo'ng'iroq qiling!</strong></li>
+            </ol>`,
+        ushdan: `<p style="margin-bottom:10px;"><strong>Holat:</strong> Bemor hushini yo'qotgan.</p>
+            <h4 style="margin-bottom:8px;color:#dc2626;">Tezkor Harakatlar:</h4>
+            <ol style="padding-left:20px;line-height:2;">
+                <li>Bemorni tekis joyga yotqizib, oyoqlarini biroz ko'taring.</li>
+                <li>Nafas yo'llari ochiqligini tekshiring.</li>
+                <li>Amniak hidlatib ko'ring (agar mavjud bo'lsa).</li>
+                <li>Nafas olmasa, sun'iy nafas bering va 103 ga qo'ng'iroq qiling.</li>
+            </ol>`,
+        jarohat: `<p style="margin-bottom:10px;"><strong>Holat:</strong> Qon ketayotgan yoki chuqur jarohat.</p>
+            <h4 style="margin-bottom:8px;color:#dc2626;">Tezkor Harakatlar:</h4>
+            <ol style="padding-left:20px;line-height:2;">
+                <li>Toza mato yoki bint bilan jarohatni bosib turing.</li>
+                <li>Qo'l yoki oyoqda bo'lsa, yuqorisiga jiket bog'lang.</li>
+                <li>Bemorni tinch saqlang, harakat qildirmang.</li>
+                <li>103 ga qo'ng'iroq qiling.</li>
+            </ol>`,
+        zaharlanish: `<p style="margin-bottom:10px;"><strong>Holat:</strong> Kimyoviy yoki oziq-ovqat zaharlanishi.</p>
+            <h4 style="margin-bottom:8px;color:#dc2626;">Tezkor Harakatlar:</h4>
+            <ol style="padding-left:20px;line-height:2;">
+                <li>Nima iste'mol qilganligini aniqlang.</li>
+                <li>Ko'p suv ichiring va qustiring (kislota emas bo'lsa).</li>
+                <li>Hushsiz bo'lsa, yon tomoniga yotqizing.</li>
+                <li>103 ga qo'ng'iroq qiling.</li>
+            </ol>`
+    };
+
+    let doctorsList = [
+        { id: 1, name: "Dr. Alisher Umarov", specialty: "Kardiolog", exp: 15, rating: 4.9, price: 120000, status: "available" },
+        { id: 2, name: "Dr. Malika Sabirova", specialty: "Nevrolog", exp: 10, rating: 4.8, price: 100000, status: "available" },
+        { id: 3, name: "Dr. Jahongir Xoliqov", specialty: "Pediatr", exp: 8, rating: 4.7, price: 80000, status: "busy" },
+        { id: 4, name: "Dr. Nodira Rashidova", specialty: "Oftalmolog", exp: 12, rating: 4.9, price: 90000, status: "available" },
+        { id: 5, name: "Dr. Sardor Mirzayev", specialty: "Terapevt", exp: 6, rating: 4.6, price: 70000, status: "available" },
+        { id: 6, name: "Dr. Gulnora Yusupova", specialty: "Ortoped", exp: 9, rating: 4.8, price: 95000, status: "busy" },
+    ];
+
+    let medicinesList = [
+        { id: 1, name: "Paratsetamol", type: "Og'riq qoldiruvchi", price: 6000, desc: "Isitma va og'riqlarni qoldirish uchun ishlatiladi." },
+        { id: 2, name: "Kardiamagnil", type: "Yurak dori", price: 38000, desc: "Yurak qon tomir tizimi kasalliklarini oldini olish uchun." },
+        { id: 3, name: "Sana-Vitol (C-vitamini)", type: "Vitamin", price: 15000, desc: "Immun tizimini va tana quvvatini oshirish uchun." },
+        { id: 4, name: "Ibuprofen 400mg", type: "Og'riq qoldiruvchi", price: 9000, desc: "Yallig'lanishga qarshi va og'riq qoldiruvchi vosita." },
+        { id: 5, name: "Omeprazol 20mg", type: "Oshqozon", price: 22000, desc: "Oshqozon kislotasini kamaytirish uchun." },
+    ];
+
+    // Qabullar ro'yxati
+    let appointmentsList = [
+        { id: "MED-100001", patient: "Aziz Karimov", doctor: "Dr. Alisher Umarov", date: "2026-06-15", time: "09:00", status: "confirmed" },
+        { id: "MED-100002", patient: "Barno Tosheva", doctor: "Dr. Malika Sabirova", date: "2026-06-15", time: "10:30", status: "pending" },
+        { id: "MED-100003", patient: "Jamshid Rakhimov", doctor: "Dr. Nodira Rashidova", date: "2026-06-16", time: "14:00", status: "confirmed" },
+        { id: "MED-100004", patient: "Dilnoza Yusupova", doctor: "Dr. Sardor Mirzayev", date: "2026-06-14", time: "11:00", status: "cancelled" },
+    ];
+
+    // ========== DOCTOR SEARCH & FILTER ==========
+    let currentSpecFilter = 'Barchasi';
+
+    function setSpecFilter(el, spec) {
+        currentSpecFilter = spec;
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        filterDoctors();
+    }
+
+    function filterDoctors() {
+        const query = document.getElementById('doc-search-input').value.toLowerCase();
+        const container = document.getElementById('doctors-container');
+        const filtered = doctorsList.filter(doc => {
+            const matchSpec = currentSpecFilter === 'Barchasi' || doc.specialty === currentSpecFilter;
+            const matchQuery = doc.name.toLowerCase().includes(query) || doc.specialty.toLowerCase().includes(query);
+            return matchSpec && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="no-results"><i class="ti ti-search-off" style="font-size:32px;display:block;margin-bottom:8px;color:#d1d5db;"></i>Shifokor topilmadi. Boshqa kalit so\'z kiriting.</div>';
+            return;
+        }
+
+        container.innerHTML = filtered.map(doc => `
+            <div class="doctor-card">
+                <div class="doc-photo">
+                    <i class="ti ti-user-doctor"></i>
+                    <span class="doc-status-badge ${doc.status === 'busy' ? 'busy' : ''}">${doc.status === 'available' ? 'Bo\'sh' : 'Band'}</span>
+                </div>
+                <div class="doc-info">
+                    <h3>${doc.name}</h3>
+                    <p>${doc.specialty}</p>
+                    <div class="doc-meta">
+                        <span class="doc-exp">${doc.exp} yil tajriba</span>
+                        <span class="doc-rating"><i class="ti ti-star-filled"></i> ${doc.rating}</span>
+                    </div>
+                    <div style="font-size:11px;color:#059669;font-weight:600;margin-bottom:8px;">${doc.price.toLocaleString()} so'm / qabul</div>
+                    <button class="doc-book-btn" onclick="openBookingForDoctor(${doc.id})" ${doc.status === 'busy' ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>
+                        <i class="ti ti-calendar-plus"></i> ${doc.status === 'available' ? 'Qabulga yozilish' : 'Band'}
+                    </button>
+                </div>
+            </div>`).join('');
+    }
+
+    function renderDoctorsAdmin() {
+        const adminTbody = document.getElementById('admin-doctors-list');
+        adminTbody.innerHTML = doctorsList.map(doc => `
+            <tr>
+                <td>${doc.name}</td>
+                <td>${doc.specialty}</td>
+                <td>${doc.exp} yil</td>
+                <td><i class="ti ti-star-filled" style="color:#f59e0b;"></i> ${doc.rating}</td>
+                <td>${doc.price.toLocaleString()} so'm</td>
+                <td><button class="delete-btn" onclick="deleteDoctor(${doc.id})">O'chirish</button></td>
+            </tr>`).join('');
+        document.getElementById('total-doctors-stat').innerText = doctorsList.length;
+    }
+
+    function addDoctor(e) {
+        e.preventDefault();
+        doctorsList.push({
+            id: Date.now(),
+            name: document.getElementById('docName').value,
+            specialty: document.getElementById('docSpecialty').value,
+            exp: parseInt(document.getElementById('docExp').value),
+            rating: parseFloat(document.getElementById('docRating').value),
+            price: parseInt(document.getElementById('docPrice').value),
+            status: document.getElementById('docStatus').value
+        });
+        filterDoctors();
+        renderDoctorsAdmin();
+        renderBookingDoctors();
+        document.getElementById('add-doctor-form').reset();
+        showToast('Shifokor muvaffaqiyatli qo\'shildi!', 'success');
+    }
+
+    function deleteDoctor(id) {
+        doctorsList = doctorsList.filter(d => d.id !== id);
+        filterDoctors();
+        renderDoctorsAdmin();
+        renderBookingDoctors();
+        showToast('Shifokor o\'chirildi.', 'error');
+    }
+
+    // ========== PHARMACY ==========
+    function renderMedicines() {
+        const container = document.getElementById('pharmacy-container');
+        const adminTbody = document.getElementById('admin-medicines-list');
+        container.innerHTML = medicinesList.map(med => `
+            <div class="medicine-card" data-name="${med.name.toLowerCase()} ${med.type.toLowerCase()}">
+                <div>
+                    <span class="med-tag">${med.type}</span>
+                    <div class="med-title">${med.name}</div>
+                    <div class="med-desc">${med.desc}</div>
+                </div>
+                <div class="med-footer">
+                    <span class="med-price">${med.price.toLocaleString()} so'm</span>
+                    <button class="med-buy-btn" onclick="showToast('${med.name} savatga qo\\'shildi!','success')">Sotib olish</button>
+                </div>
+            </div>`).join('');
+
+        adminTbody.innerHTML = medicinesList.map(med => `
+            <tr>
+                <td>${med.name}</td>
+                <td>${med.type}</td>
+                <td>${med.price.toLocaleString()} so'm</td>
+                <td><button class="delete-btn" onclick="deleteMedicine(${med.id})">O'chirish</button></td>
+            </tr>`).join('');
+    }
+
+    function searchMedicines() {
+        const q = document.getElementById('pharmacy-search-input').value.toLowerCase();
+        document.querySelectorAll('.medicine-card').forEach(c => {
+            c.style.display = c.dataset.name.includes(q) ? '' : 'none';
+        });
+    }
+
+    function addMedicine(e) {
+        e.preventDefault();
+        medicinesList.push({
+            id: Date.now(),
+            name: document.getElementById('medName').value,
+            type: document.getElementById('medType').value,
+            price: parseInt(document.getElementById('medPrice').value),
+            desc: document.getElementById('medDesc').value
+        });
+        renderMedicines();
+        document.getElementById('add-medicine-form').reset();
+        showToast('Dori muvaffaqiyatli qo\'shildi!', 'success');
+    }
+
+    function deleteMedicine(id) {
+        medicinesList = medicinesList.filter(m => m.id !== id);
+        renderMedicines();
+        showToast('Dori o\'chirildi.', 'error');
+    }
+
+    // ========== BOOKING CALENDAR ==========
+    let bookingState = {
+        step: 1,
+        selectedDoctor: null,
+        selectedDate: null,
+        selectedTime: null,
+        calYear: 0,
+        calMonth: 0
+    };
+
+    const TIMES = ['08:00','09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+    const TAKEN_TIMES = ['09:00','11:00','14:00'];
+    const MONTHS_UZ = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+    const DAYS_UZ = ['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+
+    function openBookingModal(docId = null) {
+        const now = new Date();
+        bookingState = { step: 1, selectedDoctor: null, selectedDate: null, selectedTime: null, calYear: now.getFullYear(), calMonth: now.getMonth() };
+        document.querySelectorAll('.booking-pane').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.booking-step').forEach(s => { s.classList.remove('active','done'); });
+        document.getElementById('bpane-1').classList.add('active');
+        document.getElementById('bstep-1').classList.add('active');
+        document.getElementById('bookingModal').style.display = 'flex';
+        renderBookingDoctors();
+        if (docId) {
+            setTimeout(() => selectBookingDoctor(docId), 100);
+        }
+    }
+
+    function openBookingForDoctor(id) {
+        openBookingModal(id);
+    }
+
+    function closeBookingModal() {
+        document.getElementById('bookingModal').style.display = 'none';
+    }
+
+    function renderBookingDoctors() {
+        const container = document.getElementById('booking-doctors-list');
+        container.innerHTML = doctorsList.filter(d => d.status === 'available').map(doc => `
+            <div onclick="selectBookingDoctor(${doc.id})" id="bdoc-${doc.id}" style="border:2px solid #e5e7eb;border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s;text-align:center;">
+                <div style="font-size:28px;color:#378ADD;"><i class="ti ti-user-doctor"></i></div>
+                <div style="font-size:12px;font-weight:700;margin-top:6px;">${doc.name}</div>
+                <div style="font-size:11px;color:#185FA5;">${doc.specialty}</div>
+                <div style="font-size:11px;color:#059669;font-weight:600;margin-top:4px;">${doc.price.toLocaleString()} so'm</div>
+            </div>`).join('');
+    }
+
+    function selectBookingDoctor(id) {
+        bookingState.selectedDoctor = doctorsList.find(d => d.id === id);
+        document.querySelectorAll('[id^="bdoc-"]').forEach(el => el.style.border = '2px solid #e5e7eb');
+        const el = document.getElementById('bdoc-' + id);
+        if (el) el.style.border = '2px solid #185FA5';
+        document.getElementById('b-next-1').disabled = false;
+    }
+
+    function bookingNextStep(step) {
+        if (step === 3 && (!bookingState.selectedDate || !bookingState.selectedTime)) {
+            showToast('Sana va vaqtni tanlang!', 'error'); return;
+        }
+        if (step === 4) { buildConfirmCard(); }
+        goToBookingStep(step);
+    }
+
+    function bookingPrevStep(step) { goToBookingStep(step); }
+
+    function goToBookingStep(step) {
+        document.querySelectorAll('.booking-pane').forEach(p => p.classList.remove('active'));
+        document.getElementById('bpane-' + step).classList.add('active');
+        document.querySelectorAll('.booking-step').forEach((s, i) => {
+            s.classList.remove('active','done');
+            if (i + 1 < step) s.classList.add('done');
+            if (i + 1 === step) s.classList.add('active');
+        });
+        bookingState.step = step;
+        if (step === 2) renderCalendar();
+    }
+
+    function changeMonth(dir) {
+        bookingState.calMonth += dir;
+        if (bookingState.calMonth > 11) { bookingState.calMonth = 0; bookingState.calYear++; }
+        if (bookingState.calMonth < 0) { bookingState.calMonth = 11; bookingState.calYear--; }
+        renderCalendar();
+    }
+
+    function renderCalendar() {
+        const { calYear, calMonth } = bookingState;
+        document.getElementById('cal-month-label').textContent = MONTHS_UZ[calMonth] + ' ' + calYear;
+        const grid = document.getElementById('cal-grid');
+        const today = new Date(); today.setHours(0,0,0,0);
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const startOffset = (firstDay + 6) % 7;
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        let html = DAYS_UZ.map(d => `<div class="cal-day-name">${d}</div>`).join('');
+        for (let i = 0; i < startOffset; i++) html += `<div class="cal-day empty"></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+            const date = new Date(calYear, calMonth, d);
+            const isPast = date < today;
+            const isSun = date.getDay() === 0;
+            const isToday = date.toDateString() === today.toDateString();
+            const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            const isSelected = bookingState.selectedDate === dateStr;
+            const cls = [isPast || isSun ? 'disabled' : '', isToday ? 'today' : '', isSelected ? 'selected' : ''].filter(Boolean).join(' ');
+            html += `<div class="cal-day ${cls}" ${!isPast && !isSun ? `onclick="selectDate('${dateStr}')"` : ''}>${d}</div>`;
+        }
+        grid.innerHTML = html;
+        renderTimeSlots();
+    }
+
+    function selectDate(dateStr) {
+        bookingState.selectedDate = dateStr;
+        bookingState.selectedTime = null;
+        renderCalendar();
+        renderTimeSlots();
+        document.getElementById('b-next-2').disabled = true;
+    }
+
+    function renderTimeSlots() {
+        const grid = document.getElementById('time-slots-grid');
+        if (!bookingState.selectedDate) { grid.innerHTML = '<p style="font-size:12px;color:#9ca3af;grid-column:span 4;">Avval sanani tanlang.</p>'; return; }
+        grid.innerHTML = TIMES.map(t => {
+            const taken = TAKEN_TIMES.includes(t);
+            const selected = bookingState.selectedTime === t;
+            return `<div class="time-slot ${taken ? 'taken' : ''} ${selected ? 'selected' : ''}" ${!taken ? `onclick="selectTime('${t}')"` : ''}>${t}</div>`;
+        }).join('');
+    }
+
+    function selectTime(t) {
+        bookingState.selectedTime = t;
+        renderTimeSlots();
+        document.getElementById('b-next-2').disabled = false;
+    }
+
+    function validateBookingForm() {
+        const ok = document.getElementById('b-firstname').value.trim() &&
+                   document.getElementById('b-lastname').value.trim() &&
+                   document.getElementById('b-phone').value.trim();
+        document.getElementById('b-next-3').disabled = !ok;
+    }
+
+    function buildConfirmCard() {
+        const doc = bookingState.selectedDoctor;
+        document.getElementById('booking-confirm-details').innerHTML = `
+            <div class="booking-confirm-row"><span>Shifokor</span><strong>${doc.name}</strong></div>
+            <div class="booking-confirm-row"><span>Mutaxassislik</span><strong>${doc.specialty}</strong></div>
+            <div class="booking-confirm-row"><span>Sana</span><strong>${bookingState.selectedDate}</strong></div>
+            <div class="booking-confirm-row"><span>Vaqt</span><strong>${bookingState.selectedTime}</strong></div>
+            <div class="booking-confirm-row"><span>Bemor</span><strong>${document.getElementById('b-firstname').value} ${document.getElementById('b-lastname').value}</strong></div>
+            <div class="booking-confirm-row"><span>Telefon</span><strong>${document.getElementById('b-phone').value}</strong></div>
+            <div class="booking-confirm-row"><span>Qabul narxi</span><strong>${doc.price.toLocaleString()} so'm</strong></div>`;
+    }
+
+    function confirmBooking() {
+        const doc = bookingState.selectedDoctor;
+        const newId = 'MED-' + (100000 + Math.floor(Math.random() * 900000));
+        appointmentsList.push({
+            id: newId,
+            patient: document.getElementById('b-firstname').value + ' ' + document.getElementById('b-lastname').value,
+            doctor: doc.name,
+            date: bookingState.selectedDate,
+            time: bookingState.selectedTime,
+            status: 'pending'
+        });
+        document.getElementById('booking-result-id').textContent = newId;
+        document.querySelectorAll('.booking-pane').forEach(p => p.classList.remove('active'));
+        document.getElementById('bpane-5').classList.add('active');
+        renderAppointmentsTable();
+        updateDashboard();
+    }
+
+    // ========== ADMIN DASHBOARD ==========
+    let weeklyChart = null, specChart = null;
+
+    function updateDashboard() {
+        const today = new Date().toISOString().split('T')[0];
+        const todayAppts = appointmentsList.filter(a => a.date === today);
+        const confirmed = appointmentsList.filter(a => a.status === 'confirmed').length;
+        const pending = appointmentsList.filter(a => a.status === 'pending').length;
+
+        document.getElementById('dash-cards').innerHTML = `
+            <div class="dash-card">
+                <div class="dash-card-icon blue"><i class="ti ti-stethoscope"></i></div>
+                <h4>${doctorsList.length}</h4><p>Jami Shifokorlar</p>
+                <div class="trend up"><i class="ti ti-arrow-up"></i> Faol</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-card-icon green"><i class="ti ti-calendar-check"></i></div>
+                <h4>${confirmed}</h4><p>Tasdiqlangan qabullar</p>
+                <div class="trend up"><i class="ti ti-arrow-up"></i> +${confirmed}</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-card-icon amber"><i class="ti ti-clock"></i></div>
+                <h4>${pending}</h4><p>Kutilayotgan qabullar</p>
+                <div class="trend"><i class="ti ti-clock"></i> Tasdiqlanmagan</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-card-icon red"><i class="ti ti-pill"></i></div>
+                <h4>${medicinesList.length}</h4><p>Dorixona mahsulotlari</p>
+                <div class="trend up"><i class="ti ti-arrow-up"></i> Mavjud</div>
+            </div>`;
+
+        // Today appointments
+        const todayHtml = todayAppts.length === 0
+            ? '<p style="color:#9ca3af;font-size:13px;">Bugun qabul yo\'q.</p>'
+            : `<table class="appointments-table"><thead><tr><th>Bemor</th><th>Shifokor</th><th>Vaqt</th><th>Status</th></tr></thead><tbody>${
+                todayAppts.map(a => `<tr><td>${a.patient}</td><td>${a.doctor}</td><td>${a.time}</td><td><span class="status-badge ${a.status}">${statusLabel(a.status)}</span></td></tr>`).join('')
+            }</tbody></table>`;
+        document.getElementById('dash-today-appts').innerHTML = todayHtml;
+
+        // Charts
+        const days = ['Dush','Sesh','Chor','Pay','Juma','Shan'];
+        const weekData = [12, 19, 8, 15, 22, 17];
+        if (weeklyChart) weeklyChart.destroy();
+        weeklyChart = new Chart(document.getElementById('chart-weekly'), {
+            type: 'bar',
+            data: { labels: days, datasets: [{ label: 'Qabullar', data: weekData, backgroundColor: '#185FA5', borderRadius: 6 }] },
+            options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+
+        const specCount = {};
+        doctorsList.forEach(d => { specCount[d.specialty] = (specCount[d.specialty] || 0) + 1; });
+        if (specChart) specChart.destroy();
+        specChart = new Chart(document.getElementById('chart-specialty'), {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(specCount),
+                datasets: [{ data: Object.values(specCount), backgroundColor: ['#185FA5','#059669','#f59e0b','#8b5cf6','#ef4444','#0891b2'] }]
+            },
+            options: { plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } } } }
+        });
+    }
+
+    function statusLabel(s) {
+        return { confirmed: 'Tasdiqlangan', pending: 'Kutilmoqda', cancelled: 'Bekor' }[s] || s;
+    }
+
+    function renderAppointmentsTable() {
+        const query = (document.getElementById('appt-search')?.value || '').toLowerCase();
+        const statusFilter = document.getElementById('appt-status-filter')?.value || '';
+        const filtered = appointmentsList.filter(a =>
+            (a.patient.toLowerCase().includes(query) || a.doctor.toLowerCase().includes(query)) &&
+            (!statusFilter || a.status === statusFilter)
+        );
+        document.getElementById('appt-table-body').innerHTML = filtered.map(a => `
+            <tr>
+                <td style="font-weight:700;color:#185FA5;">${a.id}</td>
+                <td>${a.patient}</td>
+                <td>${a.doctor}</td>
+                <td>${a.date}</td>
+                <td>${a.time}</td>
+                <td><span class="status-badge ${a.status}">${statusLabel(a.status)}</span></td>
+                <td>
+                    <select onchange="changeApptStatus('${a.id}', this.value)" style="font-size:11px;padding:3px 6px;border-radius:5px;border:1px solid #d1d5db;">
+                        <option value="confirmed" ${a.status==='confirmed'?'selected':''}>Tasdiqlash</option>
+                        <option value="pending" ${a.status==='pending'?'selected':''}>Kutmoqda</option>
+                        <option value="cancelled" ${a.status==='cancelled'?'selected':''}>Bekor</option>
+                    </select>
+                </td>
+            </tr>`).join('');
+    }
+
+    function changeApptStatus(id, status) {
+        const a = appointmentsList.find(a => a.id === id);
+        if (a) a.status = status;
+        renderAppointmentsTable();
+        updateDashboard();
+        showToast('Status yangilandi.', 'success');
+    }
+
+    // ========== MODALS ==========
+    function openAdminPanel() {
+        document.getElementById('adminModal').style.display = 'flex';
+        updateDashboard();
+        renderDoctorsAdmin();
+        renderMedicines();
+        renderAppointmentsTable();
+    }
+    function closeAdminPanel() { document.getElementById('adminModal').style.display = 'none'; }
+    function openEmergencyModal() { document.getElementById('emergencyModal').style.display = 'flex'; }
+    function closeEmergencyModal() { document.getElementById('emergencyModal').style.display = 'none'; }
+    function closeInfoPanel() { document.getElementById('serviceInfoModal').style.display = 'none'; }
+
+    function switchAdminPane(btn, paneId) {
+        document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(paneId).classList.add('active');
+        if (paneId === 'pane-dashboard') updateDashboard();
+    }
+
+    function switchEmergencyTab(btn, key) {
+        document.querySelectorAll('.em-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('emergencyModalBody').innerHTML = emergencyData[key];
+    }
+
+    function showServiceInfo(key) {
+        const data = {
+            kardiologiya: { title: 'Kardiologiya', body: '<p>Yurak va qon tomir kasalliklarini davolash. EKG, EXO-KG va boshqa diagnostika xizmatlar mavjud. Qabul narxi: 120,000 so\'mdan.</p>' },
+            nevrologiya: { title: 'Nevrologiya', body: '<p>Asab tizimi kasalliklari — migren, osteoxondroz, insult va boshqalar. Qabul narxi: 100,000 so\'mdan.</p>' },
+            pediatriya: { title: 'Pediatriya', body: '<p>0-18 yoshdagi bolalar salomatligi. Profilaktik ko\'rik, emlash, surunkali kasalliklarni davolash.</p>' },
+            ortopediya: { title: 'Ortopediya', body: '<p>Suyak va bo\'g\'im kasalliklari, jarohatlari. MRT, rentgen diagnostika, operatsiya xizmatlari.</p>' },
+            laboratoriya: { title: 'Laboratoriya', body: '<p>150+ turdagi qon, siydik va boshqa tahlillar. Natijalar 2-24 soat ichida elektron pochta orqali yuboriladi.</p>' },
+            oftalmologiya: { title: 'Oftalmologiya', body: '<p>Ko\'z kasalliklari, ko\'rish tuzatish operatsiyalari, ko\'z tubi tekshiruvi. Zamonaviy optika xizmatlar.</p>' }
+        };
+        const d = data[key];
+        document.getElementById('infoModalTitle').textContent = d.title;
+        document.getElementById('infoModalBody').innerHTML = d.body;
+        document.getElementById('serviceInfoModal').style.display = 'flex';
+    }
+
+    function quickBook() {
+        const spec = document.getElementById('quick-spec-select').value;
+        const phone = document.getElementById('quick-phone').value;
+        if (spec === 'Mutaxassislikni tanlang' || !phone) {
+            showToast('Mutaxassislik va telefon raqamini kiriting!', 'error'); return;
+        }
+        showToast('Qabul so\'rovi yuborildi! Tez orada bog\'lanamiz.', 'success');
+    }
+
+    // ========== TOAST ==========
+    function showToast(msg, type = '') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = 'toast show ' + type;
+        setTimeout(() => t.className = 'toast', 3000);
+    }
+
+    // ========== INIT ==========
+    window.onload = function() {
+        filterDoctors();
+        renderMedicines();
+        switchEmergencyTab(document.querySelector('.em-tab-btn'), 'yurak');
+        document.getElementById('total-doctors-stat').textContent = doctorsList.length;
+    };
+    </script>
+</body>
+</html>
